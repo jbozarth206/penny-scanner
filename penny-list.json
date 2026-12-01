@@ -1,6 +1,6 @@
 {
  "schema": 2,
- "updated": "2026-11-30",
+ "updated": "2026-12-01",
  "window_days": 30,
  "home_area": {
   "city": "Clermont",
@@ -51,17 +51,23 @@
   "dollar_general": {
    "name": "Dollar General",
    "as_of": "2026-12-01",
-   "fetched": "2026-11-30",
-   "count": 164,
+   "fetched": "2026-12-01",
+   "count": 167,
    "sources": [
     {
      "name": "Penny General list 2026-12-01",
      "url": "https://pennygeneral.net/lists/2026-12-01",
      "date": "2026-12-01",
      "items": 223
+    },
+    {
+     "name": "PennyPinchinMom penny list 2026-12-01",
+     "url": "https://pennypinchinmom.com/dollar-general-penny-list/",
+     "date": "2026-12-01",
+     "items": 3
     }
    ],
-   "note": "Current DG penny week starting 2026-12-01 (Tuesday).",
+   "note": "Current DG penny week starting 2026-12-01 (Tuesday). Plus PennyPinchinMom 2026-12-01 items merged after Penny General fetch failed.",
    "stale": false
   }
  },
@@ -89,6 +95,13 @@
    "url": "https://pennygeneral.net/lists/2026-12-01",
    "date": "2026-12-01",
    "items": 223,
+   "store": "dollar_general"
+  },
+  {
+   "name": "PennyPinchinMom penny list 2026-12-01",
+   "url": "https://pennypinchinmom.com/dollar-general-penny-list/",
+   "date": "2026-12-01",
+   "items": 3,
    "store": "dollar_general"
   }
  ],
@@ -16305,6 +16318,78 @@
    ],
    "source_count": 1,
    "id": "dg:885898330251",
+   "sku_display": "",
+   "notes": "",
+   "florida_reports": 0
+  },
+  {
+   "store": "dollar_general",
+   "name": "DG Health Allergy Relief Loratadine ODT, 30 ct",
+   "aka": [],
+   "upc": "370030169849",
+   "sku": null,
+   "price": 0.01,
+   "retail": null,
+   "first_reported": "2026-12-01",
+   "last_seen": "2026-12-01",
+   "image": null,
+   "sources": [
+    {
+     "name": "PennyPinchinMom (2026-12-01)",
+     "url": "https://pennypinchinmom.com/dollar-general-penny-list/",
+     "date": "2026-12-01"
+    }
+   ],
+   "source_count": 1,
+   "id": "dg:370030169849",
+   "sku_display": "",
+   "notes": "",
+   "florida_reports": 0
+  },
+  {
+   "store": "dollar_general",
+   "name": "DG Health Children’s Allergy Relief Loratadine ODT, 10 ct",
+   "aka": [],
+   "upc": "370030169856",
+   "sku": null,
+   "price": 0.01,
+   "retail": null,
+   "first_reported": "2026-12-01",
+   "last_seen": "2026-12-01",
+   "image": null,
+   "sources": [
+    {
+     "name": "PennyPinchinMom (2026-12-01)",
+     "url": "https://pennypinchinmom.com/dollar-general-penny-list/",
+     "date": "2026-12-01"
+    }
+   ],
+   "source_count": 1,
+   "id": "dg:370030169856",
+   "sku_display": "",
+   "notes": "",
+   "florida_reports": 0
+  },
+  {
+   "store": "dollar_general",
+   "name": "DG Health Children’s Allergy Relief Nasal Spray, 0.34 fl oz",
+   "aka": [],
+   "upc": "370030169184",
+   "sku": null,
+   "price": 0.01,
+   "retail": null,
+   "first_reported": "2026-12-01",
+   "last_seen": "2026-12-01",
+   "image": null,
+   "sources": [
+    {
+     "name": "PennyPinchinMom (2026-12-01)",
+     "url": "https://pennypinchinmom.com/dollar-general-penny-list/",
+     "date": "2026-12-01"
+    }
+   ],
+   "source_count": 1,
+   "id": "dg:370030169184",
    "sku_display": "",
    "notes": "",
    "florida_reports": 0
