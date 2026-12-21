@@ -79,6 +79,10 @@ def _pg_cards(page):
     out = []
     for m in re.finditer(r'<article class="item-card[^>]*>', page, re.S):
         a = {k: html.unescape(v) for k, v in re.findall(r'data-([a-z-]+)="([^"]*)"', m.group(0))}
+        # Penny General glues its "UPC" label onto some names (e.g. "Snickers BarUPC"); drop that label.
+        n = a.get("name", "")
+        if n.endswith("UPC") and len(n) > 3 and not n[:-3].endswith(" "):
+            a["name"] = n[:-3].rstrip()
         out.append(a)
     return out
 
