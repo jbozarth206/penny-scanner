@@ -102,6 +102,30 @@ def parse_pennycentral(page):
     chunks = re.findall(r'self\.__next_f\.push\(\[1,"(.*?)"\]\)</script>', page, re.S)
     blob = "".join(json.loads('"' + c + '"') for c in chunks)
     dec, items = json.JSONDecoder(), {}
+    # Since Dec 2026 PennyCentral ships its items as "initialItems"/"hotItems" arrays of {"sku":...} objects.
+    for key in ('"initialItems":', '"hotItems":'):
+        start = 0
+        while True:
+            i = blob.find(key, start)
+            if i < 0:
+                break
+            start = i + len(key)
+            try:
+                arr, _ = dec.raw_decode(blob, start)
+            except ValueError:
+                continue
+            if not isinstance(arr, list):
+                continue
+            for o in arr:
+                if not isinstance(o, dict) or not o.get("sku"):
+                    continue
+                if o.get("price") not in (0.01, "0.01", None):
+                    continue
+                o = dict(o)
+                for f in ("upc", "brand", "imageUrl", "modelNumber", "internetNumber"):
+                    if o.get(f) == "$undefined":
+                        o[f] = None
+                items.setdefault(digits(str(o["sku"])), o)
     for m in re.finditer(r'\{"id":"\d+","sku":"\d+"', blob):
         try:
             o, _ = dec.raw_decode(blob, m.start())
